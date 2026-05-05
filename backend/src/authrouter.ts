@@ -6,6 +6,11 @@ import jwt from "jsonwebtoken";
 export const authrouter = Router();
 authrouter.post("/signup", async function (req: Request, res: Response) {
   const { username, password } = req.body;
+  const finduser = await User.find({ username });
+  if (finduser.length > 0) {
+    res.status(409).json({ message: "user already present" });
+    return;
+  }
   let hashedPassword = await bcrypt.hash(password, 10);
   const user = new User({
     username,
@@ -18,14 +23,14 @@ authrouter.post("/signin", async function (req: Request, res: Response) {
   const { username, password } = req.body;
   const user = await User.findOne({ username: username });
   if (!user) {
-    res.json({ message: "user not found" });
+    res.status(404).json({ message: "user not found" });
     return;
   }
   const comparison = await bcrypt.compare(password, user.password);
   if (!comparison) {
-    res.json({ message: "wrong password entered" });
+    res.status(401).json({ message: "wrong password entered" });
     return;
   }
   let token = jwt.sign({ id: user._id }, process.env.JWT_SECRET as string);
-  res.json({ token: token });
+  res.status(200).json({ token: token });
 });
