@@ -48,8 +48,6 @@ export function ProjectForm({
         },
       );
 
-      console.log("Project created");
-
       form.reset();
       onProjectCreated();
       setOpen(false);
@@ -60,7 +58,11 @@ export function ProjectForm({
 
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
+      <Button
+        variant="outline"
+        className="font-bold cursor-pointer"
+        onClick={() => setOpen(true)}
+      >
         Create Project +
       </Button>
 

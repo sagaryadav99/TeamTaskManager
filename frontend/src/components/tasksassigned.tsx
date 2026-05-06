@@ -15,20 +15,28 @@ export function TasksAssigned({
   load: () => void;
 }) {
   return (
-    <Table className="max-w-xl">
-      <TableHeader>
-        <TableRow>
-          <TableHead>Task assigned by</TableHead>
-          <TableHead>Task assigned to</TableHead>
-          <TableHead>status</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {tasks.map((x) => {
-          return <Taskrow task={x} load={load} />;
-        })}
-      </TableBody>
-    </Table>
+    <div className="border rounded-lg">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Task</TableHead>
+            <TableHead>Task assigned by</TableHead>
+            <TableHead>Task assigned to</TableHead>
+            <TableHead>status</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {tasks.map((x) => {
+            return <Taskrow task={x} load={load} />;
+          })}
+        </TableBody>
+      </Table>
+      {tasks.length === 0 ? (
+        <div className="text-xs font-medium text-muted-foreground text-center mt-2">
+          No tasks assigned
+        </div>
+      ) : null}
+    </div>
   );
 }

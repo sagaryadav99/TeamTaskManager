@@ -1,12 +1,15 @@
 import { ProjectForm } from "@/components/dialog";
 import { ProjectsList } from "@/components/projectslist";
+import { Stats } from "@/components/stats";
 import { TasksList } from "@/components/taskslist";
+import type { Users } from "@/interfaces/projectinterface";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
 export function Dashboard() {
   const [projects, setProjects] = useState([]);
   const [tasks, setTasks] = useState([]);
+  const [user, setUser] = useState<Users | null>(null);
   async function fetchProjects() {
     try {
       const token = localStorage.getItem("token");
@@ -15,7 +18,7 @@ export function Dashboard() {
       });
       setProjects(result.data.projects);
       setTasks(result.data.tasks);
-      console.log(tasks);
+      setUser(result.data.user);
     } catch (e) {
       console.log(e);
     }
@@ -27,11 +30,19 @@ export function Dashboard() {
     load();
   }, []);
   return (
-    <div className="h-screen w-full px-16 py-2">
-      <div className="flex gap-10 items-center">
-        <div className="text-5xl">Dashboard</div>
+    <div className="p-8 max-w-5xl mx-auto">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-bold font-serif">
+            Welcome back,{" "}
+            <span className="text-emerald-600">
+              {user?.username ? user.username : "username"}
+            </span>
+          </h1>
+        </div>
         <ProjectForm onProjectCreated={fetchProjects} />
       </div>
+      <Stats projects={projects} tasks={tasks} />
       <ProjectsList projectsArr={projects} />
       <TasksList tasks={tasks} fethcprojects={fetchProjects} taskview={true} />
     </div>

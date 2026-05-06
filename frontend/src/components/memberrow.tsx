@@ -36,11 +36,10 @@ export function Memberrow({
   async function onclickdeletehandler() {
     try {
       const token = localStorage.getItem("token");
-      const result = await axios.delete(
+      await axios.delete(
         `http://localhost:3000/api/project/deletemember/${id}/${member.userId._id}`,
         { headers: { Authorization: token } },
       );
-      console.log(result.data.message);
       load();
     } catch (e) {
       console.log(e);
@@ -49,7 +48,7 @@ export function Memberrow({
   async function onclicktaskhandler() {
     try {
       const token = localStorage.getItem("token");
-      const result = await axios.post(
+      await axios.post(
         "http://localhost:3000/api/task/addtask",
         {
           tasktitle: taskTitle,
@@ -60,7 +59,6 @@ export function Memberrow({
         },
         { headers: { Authorization: token } },
       );
-      console.log(result.data.message);
       setDialogOpen(false);
       load();
     } catch (e) {
@@ -70,25 +68,36 @@ export function Memberrow({
 
   return (
     <>
-      <TableRow key={member.userId._id}>
+      <TableRow
+        key={member.userId._id}
+        className="hover:bg-emerald-950 hover:text-white transition cursor-pointer"
+      >
         <TableCell className="font-medium">{member.userId.username}</TableCell>
         <TableCell>{member.role}</TableCell>
         <TableCell className="text-right">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="size-8">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8 cursor-pointer"
+              >
                 <MoreHorizontalIcon />
                 <span className="sr-only">Open menu</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => setDialogOpen(true)}>
+              <DropdownMenuItem
+                onClick={() => setDialogOpen(true)}
+                className="cursor-pointer"
+              >
                 assign task
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 variant="destructive"
                 onClick={onclickdeletehandler}
+                className="cursor-pointer"
               >
                 Remove Member
               </DropdownMenuItem>

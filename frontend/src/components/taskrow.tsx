@@ -13,10 +13,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { TableCell, TableRow } from "@/components/ui/table";
 
-import type { Tasks } from "@/interfaces/projectinterface";
+import type { Status, Tasks } from "@/interfaces/projectinterface";
 import { useState } from "react";
 import axios from "axios";
-
+const statusStyles: Record<Status, string> = {
+  todo: "bg-gray-100 text-gray-600",
+  "in progress": "bg-amber-100 text-amber-800",
+  done: "bg-emerald-200 text-emerald-950",
+};
 export function Taskrow({
   task,
   load,
@@ -26,18 +30,17 @@ export function Taskrow({
   load: () => void;
   taskview?: boolean;
 }) {
-  const [position, setPosition] = useState(task.status);
+  const [position, setPosition] = useState<Status>(task.status);
   const token = localStorage.getItem("token");
-  async function onStatusChange(value: string) {
+  async function onStatusChange(value: Status) {
     try {
-      const result = await axios.patch(
+      await axios.patch(
         `http://localhost:3000/api/task/updatetask/${task._id}`,
         {
           status: value,
         },
         { headers: { Authorization: token } },
       );
-      console.log(result.data);
       setPosition(value);
       load();
     } catch (e) {
@@ -46,7 +49,7 @@ export function Taskrow({
   }
   async function removetaskhandler() {
     try {
-      const result = await axios.delete(
+      await axios.delete(
         `http://localhost:3000/api/task/deletetask/${task._id}`,
         { headers: { Authorization: token } },
       );
@@ -57,26 +60,29 @@ export function Taskrow({
   }
   return (
     <>
-      <TableRow key={task._id}>
+      <TableRow
+        key={task._id}
+        className="hover:bg-emerald-950 hover:text-white transition cursor-pointer"
+      >
+        <TableCell className="font-medium">{task.title}</TableCell>
+        {taskview ? <TableCell>{task.projectid.projectTitle}</TableCell> : null}
+        <TableCell>{task.assignedBy.username}</TableCell>
+        {taskview ? null : <TableCell>{task.assignedTo.username}</TableCell>}
         <TableCell className="font-medium">
-          {task.assignedBy.username}
+          <span
+            className={`text-xs px-2 py-1 rounded-full font-bold ${statusStyles[task.status]}`}
+          >
+            {task.status}
+          </span>
         </TableCell>
-        {taskview ? null : (
-          <TableCell className="font-medium">
-            {task.assignedTo.username}
-          </TableCell>
-        )}
-        {taskview ? (
-          <TableCell className="font-medium">{task.title}</TableCell>
-        ) : null}
-        {taskview ? (
-          <TableCell className="font-medium">{task.description}</TableCell>
-        ) : null}
-        <TableCell className="font-medium">{task.status}</TableCell>
         <TableCell className="text-right">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="size-8">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-8 cursor-pointer"
+              >
                 <MoreHorizontalIcon />
                 <span className="sr-only">Open menu</span>
               </Button>
@@ -88,15 +94,24 @@ export function Taskrow({
                 </DropdownMenuLabel>
                 <DropdownMenuRadioGroup
                   value={position}
-                  onValueChange={onStatusChange}
+                  onValueChange={(value) => onStatusChange(value as Status)}
                 >
-                  <DropdownMenuRadioItem value="todo">
+                  <DropdownMenuRadioItem
+                    value="todo"
+                    className="cursor-pointer"
+                  >
                     todo
                   </DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="in progress">
+                  <DropdownMenuRadioItem
+                    value="in progress"
+                    className="cursor-pointer"
+                  >
                     in progress
                   </DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="done">
+                  <DropdownMenuRadioItem
+                    value="done"
+                    className="cursor-pointer"
+                  >
                     Done
                   </DropdownMenuRadioItem>
                 </DropdownMenuRadioGroup>
@@ -106,6 +121,7 @@ export function Taskrow({
                 <DropdownMenuItem
                   variant="destructive"
                   onClick={removetaskhandler}
+                  className="cursor-pointer"
                 >
                   Remove Task
                 </DropdownMenuItem>

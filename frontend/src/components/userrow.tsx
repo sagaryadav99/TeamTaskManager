@@ -4,7 +4,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TableCell, TableRow } from "@/components/ui/table";
@@ -25,7 +24,7 @@ export function Userrow({
   async function onclickhandler() {
     try {
       const token = localStorage.getItem("token");
-      const result = await axios.post(
+      await axios.post(
         "http://localhost:3000/api/project/addmember",
         {
           member: { userId: user._id, role: isAdmin ? "admin" : "member" },
@@ -33,14 +32,16 @@ export function Userrow({
         },
         { headers: { Authorization: token } },
       );
-      console.log(result.data.message);
       load();
     } catch (e) {
       console.log(e);
     }
   }
   return (
-    <TableRow key={user._id}>
+    <TableRow
+      key={user._id}
+      className="hover:bg-emerald-950 hover:text-white transition cursor-pointer"
+    >
       <TableCell className="font-medium">{user.username}</TableCell>
       <TableCell>
         <Switch
@@ -49,18 +50,26 @@ export function Userrow({
           onCheckedChange={(checked) => {
             setisAdmin(checked);
           }}
+          className="cursor-pointer"
         />
       </TableCell>
       <TableCell className="text-right">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="size-8">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-8 cursor-pointer"
+            >
               <MoreHorizontalIcon />
               <span className="sr-only">Open menu</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={onclickhandler}>
+            <DropdownMenuItem
+              onClick={onclickhandler}
+              className="cursor-pointer"
+            >
               Add member to project
             </DropdownMenuItem>
           </DropdownMenuContent>

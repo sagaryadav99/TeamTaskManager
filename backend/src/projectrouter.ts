@@ -47,7 +47,6 @@ projectrouter.get("/:id", authmiddleware, async function (req, res) {
 projectrouter.post("/addmember", authmiddleware, async function (req, res) {
   const id = req.userid;
   const { member, projectid } = req.body;
-  console.log(member, projectid);
   const project = await Project.findById(projectid);
   if (!project) {
     res.status(404).json({ message: "no project found" });

@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import axios from "axios";
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,

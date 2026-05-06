@@ -14,19 +14,26 @@ export function UsersTable({
   load: () => void;
 }) {
   return (
-    <Table className="max-w-xl">
-      <TableHeader>
-        <TableRow>
-          <TableHead>Add Members To This Project</TableHead>
-          <TableHead>Make Admin</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {users.map((x) => {
-          return <Userrow user={x} load={load} />;
-        })}
-      </TableBody>
-    </Table>
+    <div className="border rounded-lg">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Add Members To This Project</TableHead>
+            <TableHead>Make Admin</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {users.map((x) => {
+            return <Userrow user={x} load={load} />;
+          })}
+        </TableBody>
+      </Table>
+      {users.length === 0 ? (
+        <div className="text-xs font-medium text-muted-foreground text-center mt-2">
+          No members to add
+        </div>
+      ) : null}
+    </div>
   );
 }

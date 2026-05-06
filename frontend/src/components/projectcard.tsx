@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -12,10 +13,12 @@ export function ProjectCard({
   id,
   title,
   description,
+  members,
 }: {
   id: string;
   title: string;
   description: string;
+  members: { userId: string; role: string }[];
 }) {
   const navigate = useNavigate();
   function onclickhandler() {
@@ -25,13 +28,18 @@ export function ProjectCard({
     <Card size="sm" className="min-w-xs">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
+        <CardDescription>
+          {members.length} member{members.length > 1 ? "s" : null}
+        </CardDescription>
       </CardHeader>
+      <CardContent>
+        <p>{description}</p>
+      </CardContent>
       <CardFooter>
         <Button
           variant="outline"
           size="sm"
-          className="w-full"
+          className="w-full cursor-pointer"
           onClick={onclickhandler}
         >
           Enter

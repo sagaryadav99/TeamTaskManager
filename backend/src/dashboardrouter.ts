@@ -18,7 +18,8 @@ dashboardrouter.get(
         .populate("assignedTo")
         .populate("assignedBy")
         .populate("projectid");
-      res.json({ projects, tasks });
+      const user = await User.findById(id);
+      res.json({ projects, tasks, user });
     } catch (e) {
       console.log(e);
     }

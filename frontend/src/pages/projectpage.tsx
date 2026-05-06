@@ -38,15 +38,17 @@ export function ProjectPage() {
   if (!project) return <div>You are not authorized</div>;
 
   return (
-    <div>
-      <div>
-        <h1>{project.projectTitle}</h1>
+    <div className="max-w-[95%] mx-auto">
+      <div className="text-3xl font-bold my-2">{project.projectTitle}</div>
+      <div className="flex justify-around items-start gap-2">
+        <div className="basis-7/10 flex flex-col gap-4">
+          <MembersTable members={project.members} load={load} />
+          <TasksAssigned tasks={tasks} load={load} />
+        </div>
+        <div className="basis-3/10">
+          <UsersTable users={users} load={load} />
+        </div>
       </div>
-      <div className="flex justify-around items-center gap-2">
-        <MembersTable members={project.members} load={load} />
-        <UsersTable users={users} load={load} />
-      </div>
-      <TasksAssigned tasks={tasks} load={load} />
     </div>
   );
 }

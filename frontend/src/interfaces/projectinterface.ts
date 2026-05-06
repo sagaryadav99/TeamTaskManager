@@ -6,11 +6,13 @@ export interface Users {
   username: string;
   _id: string;
 }
+export type Status = "todo" | "done" | "in progress";
 export interface Tasks {
   _id: string;
   title: string;
   description: string;
   assignedBy: Users;
   assignedTo: Users;
-  status: string;
+  projectid: Project;
+  status: Status;
 }

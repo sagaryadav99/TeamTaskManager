@@ -14,19 +14,21 @@ export function MembersTable({
   load: () => void;
 }) {
   return (
-    <Table className="max-w-xl">
-      <TableHeader>
-        <TableRow>
-          <TableHead>Project Members</TableHead>
-          <TableHead>Role</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {members.map((x) => {
-          return <Memberrow member={x} load={load} />;
-        })}
-      </TableBody>
-    </Table>
+    <div className="border rounded-lg">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Project Members</TableHead>
+            <TableHead>Role</TableHead>
+            <TableHead className="text-right">Actions</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {members.map((x) => {
+            return <Memberrow member={x} load={load} />;
+          })}
+        </TableBody>
+      </Table>
+    </div>
   );
 }

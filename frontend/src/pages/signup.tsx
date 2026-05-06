@@ -22,11 +22,10 @@ export function Signup() {
     const username = usernameref.current?.value;
     const password = passwordref.current?.value;
     try {
-      const result = await axios.post("http://localhost:3000/api/user/signup", {
+      await axios.post("http://localhost:3000/api/user/signup", {
         username,
         password,
       });
-      console.log(result.data.message);
       navigate("/signin");
     } catch (e) {
       setInvalid(true);
