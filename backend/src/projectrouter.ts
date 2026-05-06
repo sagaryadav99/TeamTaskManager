@@ -1,6 +1,7 @@
 import Router from "express";
 import { authmiddleware } from "./middlewares/usermiddleware";
 import { Project } from "./models/projects";
+import { User } from "./models/users";
 export const projectrouter = Router();
 projectrouter.post("/", authmiddleware, async function (req, res) {
   const id = req.userid;
@@ -14,22 +15,64 @@ projectrouter.post("/", authmiddleware, async function (req, res) {
   await project.save();
   res.json({ message: "project initialised successfully" });
 });
-
-projectrouter.post("/add", authmiddleware, async function (req, res) {
+projectrouter.get("/:id", authmiddleware, async function (req, res) {
   const id = req.userid;
-  const { members, projectid } = req.body;
+  const projectid = req.params;
+  const project = await Project.findById(projectid.id).populate({
+    path: "members",
+    populate: {
+      path: "userId",
+      select: "username",
+    },
+  });
+  if (!project || project?.createdBy?.toString() !== id) {
+    res.status(401).json({ message: "not authorized" });
+    return;
+  }
+  const memberIds = project.members.map((m) => m.userId);
+  const users = await User.find({ _id: { $nin: memberIds } }, "username");
+  res.status(200).json({ project, users });
+});
+projectrouter.post("/addmember", authmiddleware, async function (req, res) {
+  const id = req.userid;
+  const { member, projectid } = req.body;
+  console.log(member, projectid);
   const project = await Project.findById(projectid);
   if (!project) {
-    res.json({ message: "no project found" });
+    res.status(404).json({ message: "no project found" });
     return;
   }
-  if (project.createdBy !== id) {
-    res.json({ message: "you are not authorised" });
+  if (project?.createdBy?.toString() !== id) {
+    res.status(401).json({ message: "you are not authorised" });
     return;
   }
-  for (let i = 0; i < members.length; i++) {
-    project.members.push(members[i]);
-  }
-  await project.save();
+  await Project.findByIdAndUpdate(projectid, {
+    $push: { members: member },
+  });
   res.json({ message: "added successfully" });
 });
+projectrouter.delete(
+  "/deletemember/:projectid/:userid",
+  authmiddleware,
+  async function (req, res) {
+    const id = req.userid;
+    const { projectid, userid } = req.params;
+    const project = await Project.findById(projectid);
+    if (!project) {
+      res.status(404).json({ message: "no project found" });
+      return;
+    }
+    if (project?.createdBy?.toString() !== id) {
+      res.status(401).json({ message: "you are not authorised" });
+      return;
+    }
+    if (project?.createdBy?.toString() === userid) {
+      res.status(401).json({ message: "cannot delete owner of the project" });
+      return;
+    }
+    await Project.findByIdAndUpdate(projectid, {
+      $pull: { members: { userId: userid } },
+    });
+    res.json({ message: "removed successfully" });
+  },
+);

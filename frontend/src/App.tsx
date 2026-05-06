@@ -4,6 +4,7 @@ import { Signin } from "./pages/signin";
 import { Signup } from "./pages/signup";
 import { Layout } from "./pages/layout";
 import { Dashboard } from "./pages/dashboard";
+import { ProjectPage } from "./pages/projectpage";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
             <Route path="/signin" element={<Signin />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/project/:id" element={<ProjectPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

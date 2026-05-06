@@ -7,7 +7,7 @@ export async function authmiddleware(
 ) {
   const token = req.headers["authorization"];
   if (!token) {
-    res.json({ message: "please signin first" });
+    res.status(401).json({ message: "please signin first" });
     return;
   }
   try {
@@ -20,6 +20,6 @@ export async function authmiddleware(
   } catch (e) {
     console.log(e);
     console.log("something went wrong in verification");
-    res.json({ message: "please login first" });
+    res.status(401).json({ message: "please login again" });
   }
 }

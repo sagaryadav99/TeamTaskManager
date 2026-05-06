@@ -9,11 +9,9 @@ dashboardrouter.get(
   authmiddleware,
   async function (req: Request, res: Response) {
     const id = req.userid;
-    const projects = await Project.find({ createdBy: id });
-    if (!projects || projects.length === 0) {
-      res.json({ message: "no projects found" });
-      return;
-    }
-    res.json({ message: "projects found", "total projects": projects.length });
+    const projects = await Project.find({ createdBy: id })
+      .populate("createdBy")
+      .populate("members");
+    res.json({ projects });
   },
 );

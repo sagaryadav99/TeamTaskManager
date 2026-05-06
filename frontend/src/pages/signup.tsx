@@ -39,23 +39,22 @@ export function Signup() {
   }
   return (
     <div className="flex justify-center items-center my-20">
-      <Card className="w-full max-w-sm bg-neutral-400">
+      <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Create your account</CardTitle>
           <CardDescription>
-            Enter username, password below to login to your account
+            Enter username, password below to create your account
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="email">username</Label>
+                <Label htmlFor="username">Username</Label>
                 <Input
-                  id="email"
-                  type="email"
+                  id="username"
                   ref={usernameref}
-                  placeholder="m@example.com"
+                  placeholder="johnDoe"
                   required
                 />
               </div>
@@ -73,7 +72,7 @@ export function Signup() {
             </div>
           </form>
         </CardContent>
-        <CardFooter className="flex-col gap-2 bg-neutral-400">
+        <CardFooter className="flex-col gap-2 ">
           <Button
             type="submit"
             className="w-full cursor-pointer"

@@ -1,5 +1,9 @@
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
-
-createRoot(document.getElementById("root")!).render(<App />);
+import { ThemeProvider } from "next-themes";
+createRoot(document.getElementById("root")!).render(
+  <ThemeProvider>
+    <App />
+  </ThemeProvider>,
+);

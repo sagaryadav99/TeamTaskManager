@@ -40,26 +40,22 @@ export function Signin() {
   }
   return (
     <div className="flex justify-center items-center my-20">
-      <Card className="w-full max-w-sm bg-neutral-400">
+      <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Login to your account</CardTitle>
           <CardDescription>
-            Enter username, password below to login to your account
+            Enter username, password below to login into your account
           </CardDescription>
-          <CardAction>
-            <Button variant="link">Sign Up</Button>
-          </CardAction>
         </CardHeader>
         <CardContent>
           <form>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="username">Username</Label>
                 <Input
-                  id="email"
-                  type="email"
+                  id="username"
                   ref={usernameref}
-                  placeholder="m@example.com"
+                  placeholder="johnDoe"
                   required
                 />
               </div>
@@ -77,7 +73,7 @@ export function Signin() {
             </div>
           </form>
         </CardContent>
-        <CardFooter className="flex-col bg-neutral-400">
+        <CardFooter className="flex-col">
           <Button
             type="button"
             className="w-full cursor-pointer"
