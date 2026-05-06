@@ -17,7 +17,7 @@ export function UsersTable({
     <Table className="max-w-xl">
       <TableHeader>
         <TableRow>
-          <TableHead>Add Members To The Project</TableHead>
+          <TableHead>Add Members To This Project</TableHead>
           <TableHead>Make Admin</TableHead>
           <TableHead className="text-right">Actions</TableHead>
         </TableRow>

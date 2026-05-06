@@ -2,6 +2,8 @@ import Router from "express";
 import { authmiddleware } from "./middlewares/usermiddleware";
 import { Project } from "./models/projects";
 import { User } from "./models/users";
+import { Task } from "./models/tasks";
+import mongoose from "mongoose";
 export const projectrouter = Router();
 projectrouter.post("/", authmiddleware, async function (req, res) {
   const id = req.userid;
@@ -31,7 +33,16 @@ projectrouter.get("/:id", authmiddleware, async function (req, res) {
   }
   const memberIds = project.members.map((m) => m.userId);
   const users = await User.find({ _id: { $nin: memberIds } }, "username");
-  res.status(200).json({ project, users });
+  if (typeof projectid.id != "string") {
+    return;
+  }
+  const pid = new mongoose.Types.ObjectId(projectid.id);
+  const tasks = await Task.find({ projectid: pid })
+    .populate("assignedBy")
+    .populate("assignedTo")
+    .populate("projectid");
+
+  res.status(200).json({ project, users, tasks });
 });
 projectrouter.post("/addmember", authmiddleware, async function (req, res) {
   const id = req.userid;

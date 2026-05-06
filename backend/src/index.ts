@@ -6,12 +6,14 @@ import { authrouter } from "./authrouter";
 import { dashboardrouter } from "./dashboardrouter";
 import { projectrouter } from "./projectrouter";
 import cors from "cors";
+import { taskrouter } from "./taskrouter";
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/user", authrouter);
 app.use("/api/dashboard", dashboardrouter);
 app.use("/api/project", projectrouter);
+app.use("/api/task", taskrouter);
 async function startserver() {
   try {
     await dbconnect();

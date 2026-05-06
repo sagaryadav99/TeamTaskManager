@@ -2,6 +2,7 @@ import Router, { Response, Request } from "express";
 import { authmiddleware } from "./middlewares/usermiddleware";
 import { User } from "./models/users";
 import { Project } from "./models/projects";
+import { Task } from "./models/tasks";
 export const dashboardrouter = Router();
 
 dashboardrouter.get(
@@ -9,9 +10,17 @@ dashboardrouter.get(
   authmiddleware,
   async function (req: Request, res: Response) {
     const id = req.userid;
-    const projects = await Project.find({ createdBy: id })
-      .populate("createdBy")
-      .populate("members");
-    res.json({ projects });
+    try {
+      const projects = await Project.find({ createdBy: id })
+        .populate("createdBy")
+        .populate("members");
+      const tasks = await Task.find({ assignedTo: id })
+        .populate("assignedTo")
+        .populate("assignedBy")
+        .populate("projectid");
+      res.json({ projects, tasks });
+    } catch (e) {
+      console.log(e);
+    }
   },
 );

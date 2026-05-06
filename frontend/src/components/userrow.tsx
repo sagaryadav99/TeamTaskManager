@@ -40,7 +40,7 @@ export function Userrow({
     }
   }
   return (
-    <TableRow>
+    <TableRow key={user._id}>
       <TableCell className="font-medium">{user.username}</TableCell>
       <TableCell>
         <Switch
@@ -63,7 +63,6 @@ export function Userrow({
             <DropdownMenuItem onClick={onclickhandler}>
               Add member to project
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
           </DropdownMenuContent>
         </DropdownMenu>
       </TableCell>

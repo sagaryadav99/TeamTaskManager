@@ -4,18 +4,13 @@ import axios from "axios";
 import { MembersTable } from "@/components/membersTable";
 import { UsersTable } from "@/components/usersTable";
 import { TasksAssigned } from "@/components/tasksassigned";
-interface Project {
-  projectTitle: string;
-  members: { userId: { username: string; _id: string }; role: string }[];
-}
-interface Users {
-  username: string;
-  _id: string;
-}
+import type { Project, Tasks, Users } from "@/interfaces/projectinterface";
+
 export function ProjectPage() {
   const { id } = useParams();
   const [project, setProject] = useState<Project | null>(null);
   const [users, setUsers] = useState<Users[]>([]);
+  const [tasks, setTasks] = useState<Tasks[]>([]);
   async function load() {
     try {
       const token = localStorage.getItem("token");
@@ -28,6 +23,7 @@ export function ProjectPage() {
       console.log(result.data);
       setProject(result.data.project);
       setUsers(result.data.users);
+      setTasks(result.data.tasks);
     } catch (e) {
       console.log(e);
     }
@@ -50,7 +46,7 @@ export function ProjectPage() {
         <MembersTable members={project.members} load={load} />
         <UsersTable users={users} load={load} />
       </div>
-      <TasksAssigned />
+      <TasksAssigned tasks={tasks} load={load} />
     </div>
   );
 }

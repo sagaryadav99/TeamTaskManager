@@ -10,6 +10,17 @@ import {
 import { TableCell, TableRow } from "@/components/ui/table";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import { Label } from "./ui/label";
+import { useState } from "react";
+import { Textarea } from "./ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "./ui/dialog";
+import { Input } from "./ui/input";
 
 export function Memberrow({
   member,
@@ -19,6 +30,9 @@ export function Memberrow({
   load: () => void;
 }) {
   const { id } = useParams();
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskDescription, setTaskDescription] = useState("");
   async function onclickdeletehandler() {
     try {
       const token = localStorage.getItem("token");
@@ -32,31 +46,91 @@ export function Memberrow({
       console.log(e);
     }
   }
+  async function onclicktaskhandler() {
+    try {
+      const token = localStorage.getItem("token");
+      const result = await axios.post(
+        "http://localhost:3000/api/task/addtask",
+        {
+          tasktitle: taskTitle,
+          taskdescription: taskDescription,
+          projectid: id,
+          memberid: member.userId._id,
+          status: "todo",
+        },
+        { headers: { Authorization: token } },
+      );
+      console.log(result.data.message);
+      setDialogOpen(false);
+      load();
+    } catch (e) {
+      console.log(e);
+    }
+  }
 
   return (
-    <TableRow key={member.userId._id}>
-      <TableCell className="font-medium">{member.userId.username}</TableCell>
-      <TableCell>{member.role}</TableCell>
-      <TableCell className="text-right">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="size-8">
-              <MoreHorizontalIcon />
-              <span className="sr-only">Open menu</span>
+    <>
+      <TableRow key={member.userId._id}>
+        <TableCell className="font-medium">{member.userId.username}</TableCell>
+        <TableCell>{member.role}</TableCell>
+        <TableCell className="text-right">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="size-8">
+                <MoreHorizontalIcon />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => setDialogOpen(true)}>
+                assign task
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                variant="destructive"
+                onClick={onclickdeletehandler}
+              >
+                Remove Member
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </TableCell>
+      </TableRow>
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Assign Task to {member.userId.username}</DialogTitle>
+          </DialogHeader>
+
+          <div className="flex flex-col gap-4 py-2">
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="title">Task Title</Label>
+              <Input
+                id="title"
+                placeholder="Enter task title"
+                value={taskTitle}
+                onChange={(e) => setTaskTitle(e.target.value)}
+              />
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="description">Description</Label>
+              <Textarea
+                id="description"
+                placeholder="Enter task description"
+                value={taskDescription}
+                onChange={(e) => setTaskDescription(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDialogOpen(false)}>
+              Cancel
             </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem>assign task</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              variant="destructive"
-              onClick={onclickdeletehandler}
-            >
-              Remove Member
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </TableCell>
-    </TableRow>
+            <Button onClick={onclicktaskhandler}>Assign Task</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

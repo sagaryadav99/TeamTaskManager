@@ -1,11 +1,12 @@
 import { ProjectForm } from "@/components/dialog";
 import { ProjectsList } from "@/components/projectslist";
-import { TasksList } from "@/components/tasks";
+import { TasksList } from "@/components/taskslist";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
 export function Dashboard() {
   const [projects, setProjects] = useState([]);
+  const [tasks, setTasks] = useState([]);
   async function fetchProjects() {
     try {
       const token = localStorage.getItem("token");
@@ -13,6 +14,8 @@ export function Dashboard() {
         headers: { Authorization: token },
       });
       setProjects(result.data.projects);
+      setTasks(result.data.tasks);
+      console.log(tasks);
     } catch (e) {
       console.log(e);
     }
@@ -30,7 +33,7 @@ export function Dashboard() {
         <ProjectForm onProjectCreated={fetchProjects} />
       </div>
       <ProjectsList projectsArr={projects} />
-      <TasksList />
+      <TasksList tasks={tasks} fethcprojects={fetchProjects} taskview={true} />
     </div>
   );
 }
