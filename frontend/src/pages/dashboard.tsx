@@ -5,7 +5,7 @@ import { TasksList } from "@/components/taskslist";
 import type { Users } from "@/interfaces/projectinterface";
 import axios from "axios";
 import { useEffect, useState } from "react";
-
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export function Dashboard() {
   const [projects, setProjects] = useState([]);
   const [tasks, setTasks] = useState([]);
@@ -13,7 +13,7 @@ export function Dashboard() {
   async function fetchProjects() {
     try {
       const token = localStorage.getItem("token");
-      const result = await axios.get("http://localhost:3000/api/dashboard", {
+      const result = await axios.get(`${BACKEND_URL}/api/dashboard`, {
         headers: { Authorization: token },
       });
       setProjects(result.data.projects);

@@ -16,13 +16,13 @@ export function TasksAssigned({
 }) {
   return (
     <div className="border rounded-lg">
-      <Table>
+      <Table className="table-fixed">
         <TableHeader>
           <TableRow>
             <TableHead>Task</TableHead>
             <TableHead>Task assigned by</TableHead>
             <TableHead>Task assigned to</TableHead>
-            <TableHead>status</TableHead>
+            <TableHead className="w-[140px]">status</TableHead>
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>

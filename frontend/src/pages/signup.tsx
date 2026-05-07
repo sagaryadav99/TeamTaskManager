@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 import { Label } from "@/components/ui/label";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -22,7 +23,7 @@ export function Signup() {
     const username = usernameref.current?.value;
     const password = passwordref.current?.value;
     try {
-      await axios.post("http://localhost:3000/api/user/signup", {
+      await axios.post(`${BACKEND_URL}/api/user/signup`, {
         username,
         password,
       });

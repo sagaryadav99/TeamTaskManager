@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export function Signin() {
   const navigate = useNavigate();
   const usernameref = useRef<HTMLInputElement>(null);
@@ -22,7 +23,7 @@ export function Signin() {
     const username = usernameref.current?.value;
     const password = passwordref.current?.value;
     try {
-      const result = await axios.post("http://localhost:3000/api/user/signin", {
+      const result = await axios.post(`${BACKEND_URL}/api/user/signin`, {
         username,
         password,
       });

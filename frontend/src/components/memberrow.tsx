@@ -21,7 +21,7 @@ import {
   DialogFooter,
 } from "./ui/dialog";
 import { Input } from "./ui/input";
-
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export function Memberrow({
   member,
   load,
@@ -37,7 +37,7 @@ export function Memberrow({
     try {
       const token = localStorage.getItem("token");
       await axios.delete(
-        `http://localhost:3000/api/project/deletemember/${id}/${member.userId._id}`,
+        `${BACKEND_URL}/api/project/deletemember/${id}/${member.userId._id}`,
         { headers: { Authorization: token } },
       );
       load();
@@ -49,7 +49,7 @@ export function Memberrow({
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        "http://localhost:3000/api/task/addtask",
+        `${BACKEND_URL}/api/task/addtask`,
         {
           tasktitle: taskTitle,
           taskdescription: taskDescription,

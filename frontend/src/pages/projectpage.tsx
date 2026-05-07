@@ -5,7 +5,7 @@ import { MembersTable } from "@/components/membersTable";
 import { UsersTable } from "@/components/usersTable";
 import { TasksAssigned } from "@/components/tasksassigned";
 import type { Project, Tasks, Users } from "@/interfaces/projectinterface";
-
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export function ProjectPage() {
   const { id } = useParams();
   const [project, setProject] = useState<Project | null>(null);
@@ -14,12 +14,9 @@ export function ProjectPage() {
   async function load() {
     try {
       const token = localStorage.getItem("token");
-      const result = await axios.get(
-        `http://localhost:3000/api/project/${id}`,
-        {
-          headers: { Authorization: token },
-        },
-      );
+      const result = await axios.get(`${BACKEND_URL}/api/project/${id}`, {
+        headers: { Authorization: token },
+      });
       console.log(result.data);
       setProject(result.data.project);
       setUsers(result.data.users);
@@ -39,7 +36,10 @@ export function ProjectPage() {
 
   return (
     <div className="max-w-[95%] mx-auto">
-      <div className="text-3xl font-bold my-2">{project.projectTitle}</div>
+      <div className="text-3xl font-bold my-2">
+        <span className="text-emerald-600">Project-</span>
+        {project.projectTitle}
+      </div>
       <div className="flex justify-around items-start gap-2">
         <div className="basis-7/10 flex flex-col gap-4">
           <MembersTable members={project.members} load={load} />

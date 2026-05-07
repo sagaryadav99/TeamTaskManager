@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import axios from "axios";
 import { useState } from "react";
-
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export function ProjectForm({
   onProjectCreated,
 }: {
@@ -36,7 +36,7 @@ export function ProjectForm({
 
     try {
       await axios.post(
-        "http://localhost:3000/api/project",
+        `${BACKEND_URL}/api/project`,
         {
           title: name,
           description,

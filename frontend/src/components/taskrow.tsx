@@ -68,7 +68,7 @@ export function Taskrow({
         {taskview ? <TableCell>{task.projectid.projectTitle}</TableCell> : null}
         <TableCell>{task.assignedBy.username}</TableCell>
         {taskview ? null : <TableCell>{task.assignedTo.username}</TableCell>}
-        <TableCell className="font-medium">
+        <TableCell className="font-medium w-[140px]">
           <span
             className={`text-xs px-2 py-1 rounded-full font-bold ${statusStyles[task.status]}`}
           >
