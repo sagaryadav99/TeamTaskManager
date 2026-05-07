@@ -11,7 +11,7 @@ import { Switch } from "./ui/switch";
 import axios from "axios";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export function Userrow({
   user,
   load,
@@ -25,7 +25,7 @@ export function Userrow({
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        "http://localhost:3000/api/project/addmember",
+        `${BACKEND_URL}/api/project/addmember`,
         {
           member: { userId: user._id, role: isAdmin ? "admin" : "member" },
           projectid: id,

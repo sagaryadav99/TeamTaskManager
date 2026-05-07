@@ -16,6 +16,7 @@ import { TableCell, TableRow } from "@/components/ui/table";
 import type { Status, Tasks } from "@/interfaces/projectinterface";
 import { useState } from "react";
 import axios from "axios";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const statusStyles: Record<Status, string> = {
   todo: "bg-gray-100 text-gray-600",
   "in progress": "bg-amber-100 text-amber-800",
@@ -35,7 +36,7 @@ export function Taskrow({
   async function onStatusChange(value: Status) {
     try {
       await axios.patch(
-        `http://localhost:3000/api/task/updatetask/${task._id}`,
+        `${BACKEND_URL}/api/task/updatetask/${task._id}`,
         {
           status: value,
         },
@@ -49,10 +50,9 @@ export function Taskrow({
   }
   async function removetaskhandler() {
     try {
-      await axios.delete(
-        `http://localhost:3000/api/task/deletetask/${task._id}`,
-        { headers: { Authorization: token } },
-      );
+      await axios.delete(`${BACKEND_URL}/api/task/deletetask/${task._id}`, {
+        headers: { Authorization: token },
+      });
       load();
     } catch (e) {
       console.log(e);
