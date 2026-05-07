@@ -133,10 +133,16 @@ export function Memberrow({
           </div>
 
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDialogOpen(false)}>
+            <Button
+              variant="outline"
+              className="cursor-pointer"
+              onClick={() => setDialogOpen(false)}
+            >
               Cancel
             </Button>
-            <Button onClick={onclicktaskhandler}>Assign Task</Button>
+            <Button onClick={onclicktaskhandler} className="cursor-pointer">
+              Assign Task
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

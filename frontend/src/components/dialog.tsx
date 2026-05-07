@@ -101,12 +101,18 @@ export function ProjectForm({
 
             <DialogFooter className="mt-4">
               <DialogClose asChild>
-                <Button type="button" variant="outline">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="cursor-pointer"
+                >
                   Cancel
                 </Button>
               </DialogClose>
 
-              <Button type="submit">Add Project</Button>
+              <Button type="submit" className="cursor-pointer">
+                Add Project
+              </Button>
             </DialogFooter>
           </form>
         </DialogContent>

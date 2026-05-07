@@ -5,6 +5,7 @@ import { MembersTable } from "@/components/membersTable";
 import { UsersTable } from "@/components/usersTable";
 import { TasksAssigned } from "@/components/tasksassigned";
 import type { Project, Tasks, Users } from "@/interfaces/projectinterface";
+import { SpinnerButton } from "@/components/loading";
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export function ProjectPage() {
   const { id } = useParams();
@@ -40,7 +41,7 @@ export function ProjectPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        Loading
+        <SpinnerButton />
       </div>
     );
   }

@@ -19,10 +19,10 @@ export function TasksAssigned({
       <Table className="table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead>Task</TableHead>
+            <TableHead className="w-[250px]">Task</TableHead>
             <TableHead>Task assigned by</TableHead>
             <TableHead>Task assigned to</TableHead>
-            <TableHead className="w-[140px]">status</TableHead>
+            <TableHead className="w-[100px]">status</TableHead>
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
